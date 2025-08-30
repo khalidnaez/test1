@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Progress Calculator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+            font-size: 14px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .summary h2 {
+            margin: 0 0 10px 0;
+        }
+        
+        .progress-bar {
+            background: rgba(255,255,255,0.3);
+            border-radius: 20px;
+            height: 30px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            border-radius: 20px;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            min-width: 60px;
+        }
+        
+        .weights {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .weights h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .weights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .weight-item {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1200px;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        
+        th {
+            background-color: #34495e;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        tr:hover {
+            background-color: #f0f8ff;
+        }
+        
+        .chapter-title {
+            text-align: left !important;
+            font-weight: bold;
+            max-width: 200px;
+            font-size: 11px;
+        }
+        
+        .status-input {
+            width: 60px;
+            padding: 4px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 11px;
+        }
+        
+        .pages-input {
+            width: 50px;
+            padding: 4px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 11px;
+        }
+        
+        .progress-cell {
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        .target-met {
+            color: #27ae60;
+        }
+        
+        .target-not-met {
+            color: #e74c3c;
+        }
+        
+        #targetStatus {
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        #targetStatus span {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            margin: 2px;
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .status-complete {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-partial {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-none {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .instructions {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .instructions h4 {
+            margin-top: 0;
+        }
+        
+        .instructions ul {
+            margin-bottom: 0;
+        }
+        
+        .instructions li {
+            margin-bottom: 5px;
+        }
+        
+        .save-load-section {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .save-load-section h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .save-btn {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+        
+        .save-btn:hover {
+            background: linear-gradient(135deg, #45a049, #3d8b40);
+            transform: translateY(-2px);
+        }
+        
+        .load-btn {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            color: white;
+        }
+        
+        .load-btn:hover {
+            background: linear-gradient(135deg, #1976D2, #1565C0);
+            transform: translateY(-2px);
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+            color: white;
+        }
+        
+        .reset-btn:hover {
+            background: linear-gradient(135deg, #F57C00, #E65100);
+            transform: translateY(-2px);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 6px;
+            color: white;
+            font-weight: bold;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+        }
+        
+        .notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+        }
+        
+        .notification.error {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+        }
+        
+        .notification.info {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+                margin: 10px;
+            }
+            
+            .weights-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .status-input, .pages-input {
+                width: 45px;
+                font-size: 10px;
+            }
+            
+            .chapter-title {
+                font-size: 10px;
+                max-width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Book Progress Calculator</h1>
+        
+        <div class="summary">
+            <h2>Overall Book Progress</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="overallProgress">0%</div>
+            </div>
+            <p id="progressText">Current Progress: 0% | Targets: 50% & 100%</p>
+            <p id="statusText" class="target-not-met">❌ No targets reached yet</p>
+            <div id="targetStatus" style="margin-top: 10px;">
+                <span id="target50" class="target-not-met">🎯 Target 1 (50%): Not Reached</span> | 
+                <span id="target100" class="target-not-met">🏆 Target 2 (100%): Not Reached</span>
+            </div>
+        </div>
+        
+        <div class="weights">
+            <h3>Weighting System</h3>
+            <div class="weights-grid">
+                <div class="weight-item">English Content: 60%</div>
+                <div class="weight-item">Proofreading: 5%</div>
+                <div class="weight-item">English Design: 7.5%</div>
+                <div class="weight-item">Arabic Translation: 12.5%</div>
+                <div class="weight-item">Arabic Proofreading: 10%</div>
+                <div class="weight-item">Arabic Design: 5%</div>
+            </div>
+        </div>
+        
+        <div class="save-load-section">
+            <h3>Save & Load Progress</h3>
+            <div class="button-group">
+                <button id="saveBtn" class="action-btn save-btn" onclick="saveProgress()">💾 Save Progress</button>
+                <label for="loadFile" class="action-btn load-btn">📁 Load Progress</label>
+                <input type="file" id="loadFile" accept=".json" onchange="loadProgress(event)" style="display: none;">
+                <button id="resetBtn" class="action-btn reset-btn" onclick="resetProgress()">🔄 Reset All</button>
+            </div>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Chapter</th>
+                        <th>Title</th>
+                        <th>Pages</th>
+                        <th>English Content<br>(60%)</th>
+                        <th>Proofreading<br>(5%)</th>
+                        <th>English Design<br>(7.5%)</th>
+                        <th>Arabic Translation<br>(12.5%)</th>
+                        <th>Arabic Proofreading<br>(10%)</th>
+                        <th>Arabic Design<br>(5%)</th>
+                        <th>Chapter Progress</th>
+                        <th>Weighted Progress</th>
+                    </tr>
+                </thead>
+                <tbody id="chaptersTable">
+                    <!-- Chapters will be populated by JavaScript -->
+                </tbody>
+                <tfoot>
+                    <tr style="background-color: #34495e; color: white; font-weight: bold;">
+                        <td colspan="2">TOTAL</td>
+                        <td id="totalPages">0</td>
+                        <td colspan="7">Overall Book Progress</td>
+                        <td id="totalProgress">0%</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Signature</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+
+        /* Enhanced Developer Signature */
+        .developer-signature {
+            margin-top: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+        }
+        
+        .dev-content {
+            padding: 25px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .dev-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            flex-shrink: 0;
+        }
+        
+        .dev-info {
+            flex-grow: 1;
+            min-width: 300px;
+        }
+        
+        .dev-name {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 5px;
+            background: linear-gradient(90deg, #fff, #e3f2fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .dev-title {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .dev-company {
+            font-size: 1em;
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .dev-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Enhanced Developer Signature -->
+    <div class="developer-signature">
+        <div class="dev-content">
+            <div class="dev-avatar">KA</div>
+            <div class="dev-info">
+                <div class="dev-name">Khaled Albostah</div>
+                <div class="dev-title">Technical Support Engineer & Software Developer</div>
+                <div class="dev-company">SL Rasch GmbH | Special & Lightweight Structures</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+        <div class="instructions">
+            <h4>Instructions:</h4>
+            <ul>
+                <li>Use "✓" or "100%" for completed tasks</li>
+                <li>Use percentages (e.g., "50%", "20%") for partial completion</li>
+                <li>Use "-" or leave blank for incomplete tasks</li>
+                <li><strong>Page numbers are editable</strong> - adjust them as needed</li>
+                <li>Progress updates automatically as you type</li>
+                <li><strong>Targets:</strong> 🎯 50% (Milestone) | 🏆 100% (Complete)</li>
+                <li><strong>Workflow:</strong> English Content → Proofreading → English Design → Arabic Translation → Arabic Proofreading → Arabic Design</li>
+                <li><strong>💾 Save Progress:</strong> Downloads your current progress as a JSON file</li>
+                <li><strong>📁 Load Progress:</strong> Upload a previously saved JSON file to restore your work</li>
+                <li><strong>🔄 Reset All:</strong> Clears all progress data (keeps page numbers)</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const chapters = [
+            {
+                number: 1,
+                title: "INTRODUCTION",
+                pages: 0,
+                englishContent: "",
+                proofreading: "",
+                englishDesign: "",
+                arabicTranslation: "",
+                arabicProofreading: "",
+                arabicDesign: ""
+            },
+            {
+                number: 2,
+                title: "CROWD CHARACTERISTICS",
+                pages: 0,
+                englishContent: "",
+                proofreading: "",
+                englishDesign: "",
+                arabicTranslation: "",
+                arabicProofreading: "",
+                arabicDesign: ""
+            },
+            {
+                number: 3,
+                title: "CROWD MOVEMENT PHYSICAL PARAMETERS",
+                pages: 0,
+                englishContent: "",
+                proofreading: "",
+                englishDesign: "",
+                arabicTranslation: "",
+                arabicProofreading: "",
+                arabicDesign: ""
+            },
+            {
+                number: 4,
+                title: "CAPACITY OF CROWD FACILITIES IN MAKKAH CENTRAL AREA AND HOLY SITES",
+                pages: 0,
+                englishContent: "",
+                proofreading: "",
+                englishDesign: "",
+                arabicTranslation: "",
+                arabicProofreading: "",
+                arabicDesign: ""
+            },
+            {
+                number: 5,
+                title: "TOWARDS EFFECTIVE SCHEDULING OF PILGRIM GROUPS",
+                pages: 0,
+                englishContent: "",
+                proofreading: "",
+                englishDesign: "",
+                arabicTranslation: "",
+                arabicProofreading: "",
+                arabicDesign: ""
+            },
+            {
+                number: 6,
+                title: "HAJJ AND UMRAH PERFORMER CHARACTERISTICS AND THEIR IMPACT ON CROWD MOVEMENTS",
+                pages: 0,
+                englishContent: "",
+                proofreading: "",
+                englishDesign: "",
+                arabicTranslation: "",
+                arabicProofreading: "",
+                arabicDesign: ""
+            },
+            {
+                number: 7,
+                title: "SAFETY MANAGEMENT OF CROWDS AT RISK",
+                pages: 0,
+                englishContent: "",
+                proofreading: "",
+                englishDesign: "",
+                arabicTranslation: "",
+                arabicProofreading: "",
+                arabicDesign: ""
+            },
+            {
+                number: 8,
+                title: "SMART TECHNOLOGIES FOR CROWD MANAGEMENT",
+                pages: 0,
+                englishContent: "",
+                proofreading: "",
+                englishDesign: "",
+                arabicTranslation: "",
+                arabicProofreading: "",
+                arabicDesign: ""
+            },
+            {
+                number: 9,
+                title: "CROWD MANAGEMENT PLAN",
+                pages: 0,
+                englishContent: "",
+                proofreading: "",
+                englishDesign: "",
+                arabicTranslation: "",
+                arabicProofreading: "",
+                arabicDesign: ""
+            },
+            {
+                number: 10,
+                title: "COMMON MISTAKES IN CROWD MANAGEMENT OPERATIONS",
+                pages: 0,
+                englishContent: "",
+                proofreading: "",
+                englishDesign: "",
+                arabicTranslation: "",
+                arabicProofreading: "",
+                arabicDesign: ""
+            },
+            {
+                number: 11,
+                title: "REFERENCE",
+                pages: 0,
+                englishContent: "",
+                proofreading: "",
+                englishDesign: "",
+                arabicTranslation: "",
+                arabicProofreading: "",
+                arabicDesign: ""
+            }
+        ];
+
+        function parseStatus(status) {
+            if (!status || status === '-' || status === '') return 0;
+            if (status === '✓' || status === '✔' || status.toLowerCase() === 'checkmark') return 100;
+            if (typeof status === 'string' && status.includes('%')) {
+                const num = parseInt(status.replace('%', ''));
+                return isNaN(num) ? 0 : Math.max(0, Math.min(100, num));
+            }
+            if (!isNaN(status)) {
+                const num = parseInt(status);
+                return isNaN(num) ? 0 : Math.max(0, Math.min(100, num));
+            }
+            return 0;
+        }
+
+        function getStatusClass(percentage) {
+            if (percentage >= 100) return 'status-complete';
+            if (percentage > 0) return 'status-partial';
+            return 'status-none';
+        }
+
+        function calculateChapterProgress(englishContent, proofreading, englishDesign, arabicTranslation, arabicProofreading, arabicDesign) {
+            const englishContentPct = parseStatus(englishContent);
+            const proofreadingPct = parseStatus(proofreading);
+            const englishDesignPct = parseStatus(englishDesign);
+            const arabicTranslationPct = parseStatus(arabicTranslation);
+            const arabicProofreadingPct = parseStatus(arabicProofreading);
+            const arabicDesignPct = parseStatus(arabicDesign);
+            
+            return (englishContentPct * 0.6) + (proofreadingPct * 0.05) + (englishDesignPct * 0.075) + 
+                   (arabicTranslationPct * 0.125) + (arabicProofreadingPct * 0.1) + (arabicDesignPct * 0.05);
+        }
+
+        function updateProgress() {
+            let totalWeightedProgress = 0;
+            let totalPages = 0;
+
+            chapters.forEach((chapter, index) => {
+                const pagesInput = document.getElementById(`pages-${index}`);
+                const englishContentInput = document.getElementById(`english-content-${index}`);
+                const proofreadingInput = document.getElementById(`proofreading-${index}`);
+                const englishDesignInput = document.getElementById(`english-design-${index}`);
+                const arabicTranslationInput = document.getElementById(`arabic-translation-${index}`);
+                const arabicProofreadingInput = document.getElementById(`arabic-proofreading-${index}`);
+                const arabicDesignInput = document.getElementById(`arabic-design-${index}`);
+                
+                // Update chapter data
+                chapter.pages = parseInt(pagesInput.value) || 0;
+                chapter.englishContent = englishContentInput.value;
+                chapter.proofreading = proofreadingInput.value;
+                chapter.englishDesign = englishDesignInput.value;
+                chapter.arabicTranslation = arabicTranslationInput.value;
+                chapter.arabicProofreading = arabicProofreadingInput.value;
+                chapter.arabicDesign = arabicDesignInput.value;
+                
+                const chapterProgress = calculateChapterProgress(
+                    chapter.englishContent,
+                    chapter.proofreading,
+                    chapter.englishDesign,
+                    chapter.arabicTranslation,
+                    chapter.arabicProofreading,
+                    chapter.arabicDesign
+                );
+                
+                const weightedProgress = (chapterProgress * chapter.pages);
+                totalWeightedProgress += weightedProgress;
+                totalPages += chapter.pages;
+                
+                // Update chapter progress display
+                const progressCell = document.getElementById(`progress-${index}`);
+                const weightedCell = document.getElementById(`weighted-${index}`);
+                
+                if (progressCell && weightedCell) {
+                    progressCell.textContent = `${chapterProgress.toFixed(1)}%`;
+                    progressCell.className = `progress-cell ${getStatusClass(chapterProgress)}`;
+                    weightedCell.textContent = `${weightedProgress.toFixed(1)}`;
+                }
+            });
+
+            const overallProgress = totalPages > 0 ? (totalWeightedProgress / totalPages) : 0;
+            
+            // Update overall progress
+            const totalPagesElement = document.getElementById('totalPages');
+            const totalProgressElement = document.getElementById('totalProgress');
+            const overallProgressElement = document.getElementById('overallProgress');
+            const progressTextElement = document.getElementById('progressText');
+            const statusTextElement = document.getElementById('statusText');
+            const target50Element = document.getElementById('target50');
+            const target100Element = document.getElementById('target100');
+            
+            if (totalPagesElement) totalPagesElement.textContent = totalPages;
+            if (totalProgressElement) totalProgressElement.textContent = `${overallProgress.toFixed(1)}%`;
+            if (overallProgressElement) {
+                overallProgressElement.style.width = `${Math.min(Math.max(overallProgress, 5), 100)}%`;
+                overallProgressElement.textContent = `${overallProgress.toFixed(1)}%`;
+            }
+            if (progressTextElement) {
+                progressTextElement.textContent = `Current Progress: ${overallProgress.toFixed(1)}% | Targets: 50% & 100%`;
+            }
+            
+            // Update target status
+            if (overallProgress >= 100) {
+                if (statusTextElement) {
+                    statusTextElement.textContent = "🏆 All targets achieved! Book complete!";
+                    statusTextElement.className = "target-met";
+                }
+                if (target50Element) {
+                    target50Element.textContent = "🎯 Target 1 (50%): ✅ ACHIEVED";
+                    target50Element.className = "target-met";
+                }
+                if (target100Element) {
+                    target100Element.textContent = "🏆 Target 2 (100%): ✅ ACHIEVED";
+                    target100Element.className = "target-met";
+                }
+            } else if (overallProgress >= 50) {
+                if (statusTextElement) {
+                    statusTextElement.textContent = "🎯 Halfway there! Target 1 achieved, working toward completion";
+                    statusTextElement.className = "target-met";
+                }
+                if (target50Element) {
+                    target50Element.textContent = "🎯 Target 1 (50%): ✅ ACHIEVED";
+                    target50Element.className = "target-met";
+                }
+                if (target100Element) {
+                    const remaining = 100 - overallProgress;
+                    target100Element.textContent = `🏆 Target 2 (100%): ${remaining.toFixed(1)}% remaining`;
+                    target100Element.className = "target-not-met";
+                }
+            } else {
+                const remaining50 = 50 - overallProgress;
+                const remaining100 = 100 - overallProgress;
+                if (statusTextElement) {
+                    statusTextElement.textContent = `📚 ${remaining50.toFixed(1)}% needed to reach first target`;
+                    statusTextElement.className = "target-not-met";
+                }
+                if (target50Element) {
+                    target50Element.textContent = `🎯 Target 1 (50%): ${remaining50.toFixed(1)}% remaining`;
+                    target50Element.className = "target-not-met";
+                }
+                if (target100Element) {
+                    target100Element.textContent = `🏆 Target 2 (100%): ${remaining100.toFixed(1)}% remaining`;
+                    target100Element.className = "target-not-met";
+                }
+            }
+        }
+
+        function renderTable() {
+            const tableBody = document.getElementById('chaptersTable');
+            if (!tableBody) return;
+            
+            tableBody.innerHTML = '';
+            
+            chapters.forEach((chapter, index) => {
+                const row = document.createElement('tr');
+                
+                const chapterProgress = calculateChapterProgress(
+                    chapter.englishContent,
+                    chapter.proofreading,
+                    chapter.englishDesign,
+                    chapter.arabicTranslation,
+                    chapter.arabicProofreading,
+                    chapter.arabicDesign
+                );
+                
+                const weightedProgress = (chapterProgress * chapter.pages);
+                
+                row.innerHTML = `
+                    <td><strong>Chapter ${chapter.number}</strong></td>
+                    <td class="chapter-title">${chapter.title}</td>
+                    <td><input type="number" class="pages-input" id="pages-${index}" value="${chapter.pages}" onchange="updateProgress()" min="0"></td>
+                    <td><input type="text" class="status-input" id="english-content-${index}" value="${chapter.englishContent}" onchange="updateProgress()" placeholder="0-100%"></td>
+                    <td><input type="text" class="status-input" id="proofreading-${index}" value="${chapter.proofreading}" onchange="updateProgress()" placeholder="0-100%"></td>
+                    <td><input type="text" class="status-input" id="english-design-${index}" value="${chapter.englishDesign}" onchange="updateProgress()" placeholder="0-100%"></td>
+                    <td><input type="text" class="status-input" id="arabic-translation-${index}" value="${chapter.arabicTranslation}" onchange="updateProgress()" placeholder="0-100%"></td>
+                    <td><input type="text" class="status-input" id="arabic-proofreading-${index}" value="${chapter.arabicProofreading}" onchange="updateProgress()" placeholder="0-100%"></td>
+                    <td><input type="text" class="status-input" id="arabic-design-${index}" value="${chapter.arabicDesign}" onchange="updateProgress()" placeholder="0-100%"></td>
+                    <td id="progress-${index}" class="progress-cell ${getStatusClass(chapterProgress)}">${chapterProgress.toFixed(1)}%</td>
+                    <td id="weighted-${index}">${weightedProgress.toFixed(1)}</td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            updateProgress();
+        }
+
+        function showNotification(message, type = 'success') {
+            // Remove any existing notifications
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => notification.classList.add('show'), 100);
+            
+            // Hide notification after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        function saveProgress() {
+            try {
+                // Collect current data
+                const saveData = {
+                    timestamp: new Date().toISOString(),
+                    version: "1.0",
+                    bookTitle: "Crowd Management Book",
+                    chapters: chapters.map(chapter => ({...chapter})), // Create a copy
+                    totalPages: chapters.reduce((sum, chapter) => sum + chapter.pages, 0),
+                    overallProgress: 0 // Will be calculated on load
+                };
+                
+                // Calculate overall progress for save file
+                let totalWeightedProgress = 0;
+                let totalPages = 0;
+                chapters.forEach(chapter => {
+                    const chapterProgress = calculateChapterProgress(
+                        chapter.englishContent,
+                        chapter.proofreading,
+                        chapter.englishDesign,
+                        chapter.arabicTranslation,
+                        chapter.arabicProofreading,
+                        chapter.arabicDesign
+                    );
+                    totalWeightedProgress += (chapterProgress * chapter.pages);
+                    totalPages += chapter.pages;
+                });
+                saveData.overallProgress = totalPages > 0 ? (totalWeightedProgress / totalPages) : 0;
+                
+                // Create and download JSON file
+                const jsonString = JSON.stringify(saveData, null, 2);
+                const blob = new Blob([jsonString], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `book-progress-${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                
+                showNotification('✅ Progress saved successfully!', 'success');
+            } catch (error) {
+                console.error('Error saving progress:', error);
+                showNotification('❌ Error saving progress. Please try again.', 'error');
+            }
+        }
+
+        function loadProgress(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    // Validate data structure
+                    if (!data.chapters || !Array.isArray(data.chapters)) {
+                        throw new Error('Invalid file format');
+                    }
+                    
+                    // Load data into chapters array
+                    data.chapters.forEach((savedChapter, index) => {
+                        if (index < chapters.length) {
+                            chapters[index].pages = savedChapter.pages || 0;
+                            chapters[index].englishContent = savedChapter.englishContent || '';
+                            chapters[index].proofreading = savedChapter.proofreading || '';
+                            chapters[index].englishDesign = savedChapter.englishDesign || '';
+                            chapters[index].arabicTranslation = savedChapter.arabicTranslation || '';
+                            chapters[index].arabicProofreading = savedChapter.arabicProofreading || '';
+                            chapters[index].arabicDesign = savedChapter.arabicDesign || '';
+                        }
+                    });
+                    
+                    // Re-render table with loaded data
+                    renderTable();
+                    
+                    const timestamp = data.timestamp ? new Date(data.timestamp).toLocaleDateString() : 'Unknown';
+                    showNotification(`✅ Progress loaded successfully! (Saved: ${timestamp})`, 'success');
+                    
+                } catch (error) {
+                    console.error('Error loading progress:', error);
+                    showNotification('❌ Error loading file. Please check the file format.', 'error');
+                }
+            };
+            
+            reader.readAsText(file);
+            // Clear the file input so the same file can be loaded again
+            event.target.value = '';
+        }
+
+        function resetProgress() {
+            const confirmed = confirm('⚠️ Are you sure you want to reset all progress? This action cannot be undone.');
+            if (confirmed) {
+                // Reset all chapter data
+                chapters.forEach(chapter => {
+                    chapter.englishContent = '';
+                    chapter.proofreading = '';
+                    chapter.englishDesign = '';
+                    chapter.arabicTranslation = '';
+                    chapter.arabicProofreading = '';
+                    chapter.arabicDesign = '';
+                    // Keep original page numbers
+                });
+                
+                // Re-render table
+                renderTable();
+                
+                showNotification('🔄 All progress has been reset', 'info');
+            }
+        }
+
+        // Initialize the table when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTable();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+{
+  "timestamp": "2025-08-03T10:30:42.157Z",
+  "version": "1.0",
+  "bookTitle": "Crowd Management Book",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "INTRODUCTION",
+      "pages": 42,
+      "englishContent": "✓",
+      "proofreading": "✓",
+      "englishDesign": "✓",
+      "arabicTranslation": "",
+      "arabicProofreading": "",
+      "arabicDesign": ""
+    },
+    {
+      "number": 2,
+      "title": "CROWD CHARACTERISTICS",
+      "pages": 32,
+      "englishContent": "✓",
+      "proofreading": "✓",
+      "englishDesign": "✓",
+      "arabicTranslation": "",
+      "arabicProofreading": "",
+      "arabicDesign": ""
+    },
+    {
+      "number": 3,
+      "title": "CROWD MOVEMENT PHYSICAL PARAMETERS",
+      "pages": 54,
+      "englishContent": "✓",
+      "proofreading": "✓",
+      "englishDesign": "✓",
+      "arabicTranslation": "",
+      "arabicProofreading": "",
+      "arabicDesign": ""
+    },
+    {
+      "number": 4,
+      "title": "CAPACITY OF CROWD FACILITIES IN MAKKAH CENTRAL AREA AND HOLY SITES",
+      "pages": 55,
+      "englishContent": "90",
+      "proofreading": "",
+      "englishDesign": "",
+      "arabicTranslation": "",
+      "arabicProofreading": "",
+      "arabicDesign": ""
+    },
+    {
+      "number": 5,
+      "title": "TOWARDS EFFECTIVE SCHEDULING OF PILGRIM GROUPS",
+      "pages": 30,
+      "englishContent": "",
+      "proofreading": "",
+      "englishDesign": "",
+      "arabicTranslation": "",
+      "arabicProofreading": "",
+      "arabicDesign": ""
+    },
+    {
+      "number": 6,
+      "title": "HAJJ AND UMRAH PERFORMER CHARACTERISTICS AND THEIR IMPACT ON CROWD MOVEMENTS",
+      "pages": 41,
+      "englishContent": "✓",
+      "proofreading": "✓",
+      "englishDesign": "✓",
+      "arabicTranslation": "",
+      "arabicProofreading": "",
+      "arabicDesign": ""
+    },
+    {
+      "number": 7,
+      "title": "SAFETY MANAGEMENT OF CROWDS AT RISK",
+      "pages": 70,
+      "englishContent": "✓",
+      "proofreading": "✓",
+      "englishDesign": "✓",
+      "arabicTranslation": "",
+      "arabicProofreading": "",
+      "arabicDesign": ""
+    },
+    {
+      "number": 8,
+      "title": "SMART TECHNOLOGIES FOR CROWD MANAGEMENT",
+      "pages": 30,
+      "englishContent": "30",
+      "proofreading": "",
+      "englishDesign": "",
+      "arabicTranslation": "",
+      "arabicProofreading": "",
+      "arabicDesign": ""
+    },
+    {
+      "number": 9,
+      "title": "CROWD MANAGEMENT PLAN",
+      "pages": 130,
+      "englishContent": "30",
+      "proofreading": "",
+      "englishDesign": "",
+      "arabicTranslation": "",
+      "arabicProofreading": "",
+      "arabicDesign": ""
+    },
+    {
+      "number": 10,
+      "title": "COMMON MISTAKES IN CROWD MANAGEMENT OPERATIONS",
+      "pages": 6,
+      "englishContent": "✓",
+      "proofreading": "✓",
+      "englishDesign": "✓",
+      "arabicTranslation": "",
+      "arabicProofreading": "",
+      "arabicDesign": ""
+    },
+    {
+      "number": 11,
+      "title": "REFERENCE",
+      "pages": 10,
+      "englishContent": "40",
+      "proofreading": "40",
+      "englishDesign": "40",
+      "arabicTranslation": "",
+      "arabicProofreading": "",
+      "arabicDesign": ""
+    }
+  ],
+  "totalPages": 500,
+  "overallProgress": 47.805
+}
